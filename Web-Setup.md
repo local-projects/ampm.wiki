@@ -4,7 +4,7 @@ AMPM has been fully integrated with the [fldc.lamping-pairing.admin webapp](http
 
 ## Chrome vs Chromium 
 
-The ```persistence.js``` class takes the launch command from the ```ampm.json``` file and spawns a [child process](https://nodejs.org/api/child_process.html), storing the ```PID``` to monitor the application. Launching chrome with the ```Launch Command```, the ```PID``` stored from the child process immediately exits. I haven't quite looked into what's going, but found that this is not the situation with Chromium. Without the correct ```PID```, all the ```Persistence``` features (i.e. heartbeats, up time, etc) do not work. 
+The ```persistence.js``` class takes the launch command from the ```ampm.json``` file and spawns a [child process](https://nodejs.org/api/child_process.html), storing the ```PID``` to monitor the application. Launching chrome with the ```Launch Command```, the ```PID``` stored from the child process immediately exits. I haven't quite looked into what's going on under the hood with chrome, but found that this is not the situation with Chromium. Without the correct ```PID```, all the ```Persistence``` features (i.e. heartbeats, up time, etc) do not work. 
 
 ``` javascript
 this._appProcess = child_process
@@ -27,10 +27,12 @@ this._appProcess = child_process
           this._appProcess = null;
         }, this)
       );
-
-
 ```
 
+Install chromium
+```
+choco install chromium
+```
 ## Hot keys
 
 * ```shift``` + ```esc``` pulls up Google Chrome Task Manager, and you can find the PID of your web app. 
